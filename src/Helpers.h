@@ -43,10 +43,10 @@ inline void kodiLog(const ADDON_LOG logLevel, const char* format, ...)
   char buffer[16384];
   va_list args;
   va_start(args, format);
-  vsprintf(buffer, format, args);
+  vsnprintf(buffer, sizeof(buffer), format, args);
   va_end(args);
 
-  kodi::Log(logLevel, buffer);
+  kodi::Log(logLevel, "%s", buffer);
 #ifdef DEBUG
   fprintf(stderr, "%s%s\n", kodiTranslateLogLevel(logLevel), buffer);
 #endif
